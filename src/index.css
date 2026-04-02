@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #a37376; /* The specific mauve from the sample */
+  --primary-faint: #f8f4f4;
+  --bg-sidebar: #ffffff;
+  --bg-main: #f9f9f9;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-color: #f1f1f1;
+  
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  padding: 1.25rem;
+  gap: 1.25rem;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background: var(--bg-sidebar);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.sidebar-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 0.5rem;
+}
+
+.nav-item.active {
+  background: var(--primary);
+  color: white;
+}
+
+.nav-item:not(.active):hover {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.sidebar-pro-card {
+  margin-top: auto;
+  background: #fbf0f4;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-pro-card h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-pro-card p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+/* Main Layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+}
+
+.top-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Special Button styles from sample */
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+  overflow: hidden;
+}
+
+.scrollable-area {
+  grid-column: span 9;
+  overflow-y: auto;
+  padding-right: 0.75rem;
+}
+
+.right-panel {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Round Cards */
+.round-card-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.r-card {
+  background: white;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid #f3f3f3;
+}
+
+.r-card-header {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.r-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  background: #f5f5f5;
+  border-radius: 99px;
+  color: #666;
+  border: 1px solid #eee;
+}
+
+.avatar-cluster {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-cluster img {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px; /* Square with rounded corners as per sample */
+  border: 3px solid white;
+  margin-right: -10px;
+  object-fit: cover;
+}
+
+.avatar-cluster .more {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #f0f0f0;
+  border: 3px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* Interview Overview */
+.overview-section {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+}
+
+/* Question Cards */
+.q-card {
+  padding: 2rem;
+  background: #f9f9f9;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.q-number {
+  position: absolute;
+  left: 2rem;
+  top: 2rem;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.q-content {
+  padding-left: 3.5rem;
+}
+
+/* Right Panel Cards */
+.side-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 1px solid #f5f5f5;
+}
+
+.notif-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+}
+
+.notif-icon {
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+.text-xs { font-size: 0.7rem; }
+.text-sm { font-size: 0.85rem; }
+.text-lg { font-size: 1.125rem; }
+.font-black { font-weight: 900; }
